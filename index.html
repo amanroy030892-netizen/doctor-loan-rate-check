@@ -2,269 +2,828 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Doctor Special: Reduce Existing Loan Rate</title>
+    <link rel="manifest" href="manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #e2e8f0;
             color: #0f172a;
+            margin: 0;
         }
-        .glass-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        .native-shell {
+            max-width: 460px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            box-shadow: 0 0 50px rgba(15, 23, 42, 0.14);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 78px;
         }
-        .gradient-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        .hero-gradient {
+            background: linear-gradient(145deg, #064e3b 0%, #047857 50%, #0d9488 100%);
         }
+        .unlock-gradient {
+            background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
+        }
+        .ai-card-bg {
+            background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+        }
+        .gold-pill {
+            background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+        .cta-primary {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cta-primary:active { transform: scale(0.97); }
+        .bank-chip {
+            transition: all 0.2s ease;
+        }
+        .bank-chip:hover { transform: translateY(-2px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .screen-enter {
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-anim { animation: floatSlow 3.2s ease-in-out infinite; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-    <!-- Welcome Pop-up Modal -->
-    <div id="welcomeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 relative animate-fade-in">
-            <button onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+<div class="native-shell">
+    <!-- Dismissible Welcome Pop-up Modal -->
+    <div id="welcomeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 relative screen-enter">
+            <button onclick="closeWelcomeModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm">
+                ✕
             </button>
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 mb-3">
-                Exclusive Medical Professional Desk
+            <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full mb-2.5">
+                <span>🩺 AI-POWERED CONFIDENTIAL DOCTOR DESK</span>
             </div>
-            <h2 class="text-xl font-bold text-slate-900 mb-2">Doctor Special: Reduce Existing Loan Rate</h2>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                Check if your existing high-interest loan (such as 14% p.a.) qualifies for a lower doctor-special rate starting up to <span class="font-bold text-slate-900">9.99%* p.a.</span> — discreetly, without any awkwardness or spam calls.
+            <h2 class="text-lg font-extrabold text-slate-900 leading-snug mb-1.5">
+                Doctor Special: Reduce Existing Loan Rate
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                Check discreetly without any awkwardness if your existing high-interest loan (~14% p.a.) qualifies for a lower rate starting up to <strong class="text-emerald-700">9.99%* p.a.</strong> and unsecured limits up to <strong class="text-slate-900">₹1.5 Crore*</strong>.
             </p>
-            <div class="bg-slate-50 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5 mb-5 border border-slate-200/60">
-                <p>• <span class="font-semibold text-slate-800">Same-Bank or Reputed Bank:</span> Restructure with your existing bank or shift to reputed banks like HDFC Bank.</p>
-                <p>• <span class="font-semibold text-slate-800">Higher Eligibility:</span> Special consideration for ₹15 Lakh+ cases & unsecured limits up to ₹1.5 Cr*.</p>
-                <p>• <span class="font-semibold text-slate-800">Zero Disturbance:</span> We contact you strictly at your chosen preferred time.</p>
+            <div class="bg-slate-50 rounded-2xl p-3 text-[11px] text-slate-600 space-y-1.5 mb-4 border border-slate-200/70">
+                <p>• <strong>Instant AI Savings Analyzer:</strong> Live calculation of your monthly EMI & total interest savings.</p>
+                <p>• <strong>Same Bank or Reputed Bank:</strong> Reprice with your current lender or transfer to HDFC, ICICI, Axis, etc. (₹15L+ priority).</p>
+                <p>• <strong>24-Hour* Review & Same-Time Contact:</strong> Advisor <strong>Aman Roy</strong> reaches out strictly at your selected time.</p>
             </div>
-            <button onclick="closeModal()" class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition">
-                Check My Rate Eligibility
+            <button onclick="closeWelcomeModal()" class="w-full py-3.5 cta-primary text-white font-extrabold rounded-2xl text-sm shadow-md">
+                Launch AI Rate Check →
             </button>
         </div>
     </div>
 
-    <!-- Header -->
-    <header class="gradient-header text-white py-8 px-4 shadow-md">
-        <div class="max-w-2xl mx-auto text-center">
-            <span class="inline-block bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
-                Confidential Rate Review for Doctors
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
-                Doctor Special: Reduce Existing Loan Rate
-            </h1>
-            <p class="text-blue-100 text-sm sm:text-base max-w-xl mx-auto">
-                Lower your current interest burden (from ~14% toward <span class="font-bold text-white">9.99%* p.a.</span>) via your same bank or reputed banks like HDFC Bank.
-            </p>
+    <!-- Native Top Status / App Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-emerald-600/20">
+                Rx
+            </div>
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <span class="font-extrabold text-[15px] text-slate-900 tracking-tight">Doctor Special</span>
+                    <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-blue-100 text-blue-900 uppercase tracking-wide">AI DESK</span>
+                </div>
+                <p class="text-[11px] text-slate-500 font-medium">Reduce Existing Loan Rate</p>
+            </div>
         </div>
+        <a href="tel:+917002835098" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full active:scale-95 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>Advisor Desk</span>
+        </a>
     </header>
 
-    <!-- Main Form Container -->
-    <main class="flex-grow max-w-2xl w-full mx-auto px-4 py-8">
-        <!-- Highlights Banner -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-6 text-center">
-            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-                <div class="text-xs text-slate-500 font-medium">Target Rate</div>
-                <div class="text-base sm:text-lg font-bold text-blue-700">9.99%* p.a.</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-                <div class="text-xs text-slate-500 font-medium">Unsecured Limit</div>
-                <div class="text-base sm:text-lg font-bold text-slate-800">Up to ₹1.5 Cr*</div>
-            </div>
-            <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-                <div class="text-xs text-slate-500 font-medium">Assessment</div>
-                <div class="text-base sm:text-lg font-bold text-emerald-600">Within 24 Hrs*</div>
-            </div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-6 sm:p-8">
-            <form id="doctorLoanForm" class="space-y-5">
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Doctor Full Name *</label>
-                    <input type="text" id="doctorName" required placeholder="e.g. Dr. Rajesh Sharma"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm">
+    <!-- ===================================================================== -->
+    <!-- SCREEN 1: HOME / NATIVE OFFER, HAPPY DOCTOR & AI SAVINGS PREVIEW      -->
+    <!-- ===================================================================== -->
+    <main id="screen1" class="flex-grow p-4 space-y-4 screen-enter">
+        
+        <!-- Hero Offer Card with Happy Doctor Custom Illustration -->
+        <section class="hero-gradient rounded-3xl p-5 text-white shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 blur-2xl"></div>
+            
+            <div class="flex items-center justify-between gap-3">
+                <div class="space-y-2.5 flex-1">
+                    <span class="inline-flex items-center gap-1 gold-pill text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">
+                        ⚡ DOCTOR EXCLUSIVE • AI ASSISTED
+                    </span>
+                    <h1 class="text-[21px] font-extrabold leading-tight tracking-tight">
+                        Lower Your Loan Rate & Unlock <span class="text-amber-300">₹1.5 Crore*</span>
+                    </h1>
+                    <p class="text-emerald-100 text-xs leading-relaxed">
+                        Drop high ~14% interest to <strong class="text-white bg-white/15 px-1.5 py-0.5 rounded">9.99%* p.a.</strong> via your same bank or reputed banks.
+                    </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Medical Qualification *</label>
-                        <select id="qualification" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm bg-white">
-                            <option value="">Select Qualification</option>
-                            <option value="MBBS">MBBS</option>
-                            <option value="MD / MS / DNB">MD / MS / DNB</option>
-                            <option value="DM / MCh">DM / MCh</option>
-                            <option value="BDS / MDS">BDS / MDS</option>
-                            <option value="BAMS / BHMS">BAMS / BHMS</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">City / PIN Code *</label>
-                        <input type="text" id="cityPin" required placeholder="e.g. Guwahati / 781001"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Existing Loan Balance (₹) *</label>
-                        <input type="text" id="loanAmount" required placeholder="e.g. ₹18,00,000 (₹15L+ ideal)"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Current Bank & Approx. Rate *</label>
-                        <input type="text" id="currentBankRate" required placeholder="e.g. Bajaj / ICICI @ 14%"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">WhatsApp / Mobile Number *</label>
-                        <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Preferred Time to Contact *</label>
-                        <select id="preferredTime" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm bg-white">
-                            <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM - 12:00 PM)</option>
-                            <option value="Afternoon (1:00 PM - 4:00 PM)">Afternoon (1:00 PM - 4:00 PM)</option>
-                            <option value="Evening (6:00 PM - 9:00 PM)" selected>Evening (6:00 PM - 9:00 PM)</option>
-                            <option value="WhatsApp Message Only First">WhatsApp Message Only First</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Preferred Option</label>
-                    <select id="preferredOption"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition text-sm bg-white">
-                        <option value="Check Both (Same Bank & Reputed Bank like HDFC)">Check Both (Same Bank & Reputed Bank like HDFC Bank)</option>
-                        <option value="Rate Reduction in Same Bank">Rate Reduction in Same Bank</option>
-                        <option value="Balance Transfer to Reputed Bank (e.g., HDFC Bank)">Balance Transfer to Reputed Bank (e.g., HDFC Bank)</option>
-                    </select>
-                </div>
-
-                <div class="bg-blue-50/80 border border-blue-100 rounded-xl p-3 text-xs text-blue-900 flex items-start gap-2.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
-                    <span><strong>Strict No-Spam Promise:</strong> Your details are 100% confidential. Our dedicated advisor will connect with you strictly at your selected preferred time.</span>
-                </div>
-
-                <button type="submit" id="submitBtn"
-                    class="w-full py-3.5 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2 text-base">
-                    <span>Submit for Discreet Rate Check</span>
-                </button>
-            </form>
-
-            <!-- Success Message Box -->
-            <div id="successBox" class="hidden text-center py-6 space-y-4">
-                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                <!-- Happy Doctor Illustration SVG -->
+                <div class="w-24 h-28 shrink-0 float-anim">
+                    <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                        <circle cx="60" cy="70" r="52" fill="white" fill-opacity="0.14"/>
+                        <path d="M26 132C26 108 40 96 60 96C80 96 94 108 94 132H26Z" fill="#FFFFFF"/>
+                        <path d="M48 96L60 116L72 96" fill="#E2E8F0"/>
+                        <path d="M44 98C44 112 50 118 60 118C70 118 76 112 76 98" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+                        <circle cx="76" cy="116" r="5" fill="#FBBF24" stroke="#0F172A" stroke-width="2"/>
+                        <rect x="52" y="80" width="16" height="18" rx="6" fill="#FDBA74"/>
+                        <circle cx="60" cy="60" r="24" fill="#FED7AA"/>
+                        <path d="M36 56C36 40 46 32 60 32C74 32 84 40 84 56C82 46 72 42 60 42C48 42 38 46 36 56Z" fill="#1E293B"/>
+                        <rect x="44" y="54" width="13" height="9" rx="3" stroke="#0F172A" stroke-width="2" fill="white" fill-opacity="0.4"/>
+                        <rect x="63" y="54" width="13" height="9" rx="3" stroke="#0F172A" stroke-width="2" fill="white" fill-opacity="0.4"/>
+                        <line x1="57" y1="58" x2="63" y2="58" stroke="#0F172A" stroke-width="2"/>
+                        <path d="M52 69C55 74 65 74 68 69" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="74" y="18" width="42" height="22" rx="11" fill="#FBBF24"/>
+                        <text x="95" y="32" text-anchor="middle" fill="#78350F" font-size="10" font-weight="800" font-family="sans-serif">9.99%*</text>
                     </svg>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900">Request Received Confidentially!</h3>
-                <p class="text-sm text-slate-600 max-w-md mx-auto">
-                    Thank you, <span id="confirmName" class="font-semibold text-slate-900">Doctor</span>. We will evaluate same-bank and reputed bank (such as HDFC Bank) options and reach out within <span class="font-semibold">24 hours*</span> strictly during your preferred slot (<span id="confirmTime" class="font-semibold text-blue-700"></span>).
-                </p>
-                <button onclick="resetForm()" class="text-xs font-semibold text-blue-600 hover:underline pt-2">
-                    Submit Another Loan Inquiry
-                </button>
             </div>
+
+            <!-- 3 Key Metrics Strip -->
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
+                <div class="bg-white/10 rounded-2xl p-2">
+                    <div class="text-[10px] text-emerald-200 font-semibold">Starting Rate</div>
+                    <div class="text-sm font-extrabold text-white">9.99%* p.a.</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2">
+                    <div class="text-[10px] text-emerald-200 font-semibold">Unsecured Up To</div>
+                    <div class="text-sm font-extrabold text-amber-300">₹1.5 Crore*</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2">
+                    <div class="text-[10px] text-emerald-200 font-semibold">Review Desk</div>
+                    <div class="text-sm font-extrabold text-white">24 Hours*</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reputed Banking Partners Showcase -->
+        <section class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">Reputed Bank & Same-Bank Desk</span>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">₹15L+ Priority</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bank-chip rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-[#004c8f] text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        HDFC
+                    </div>
+                    <span class="text-[11px] font-extrabold text-slate-800">HDFC Bank</span>
+                    <span class="text-[9px] text-emerald-600 font-bold">Doctor Prime</span>
+                </div>
+
+                <div class="bank-chip rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-[#f37e20] text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        ICICI
+                    </div>
+                    <span class="text-[11px] font-extrabold text-slate-800">ICICI Bank</span>
+                    <span class="text-[9px] text-emerald-600 font-bold">Rate Drop</span>
+                </div>
+
+                <div class="bank-chip rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-[#97144d] text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        AXIS
+                    </div>
+                    <span class="text-[11px] font-extrabold text-slate-800">Axis Bank</span>
+                    <span class="text-[9px] text-emerald-600 font-bold">Fast Transfer</span>
+                </div>
+
+                <div class="bank-chip rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-[#ed1c24] text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        KOTAK
+                    </div>
+                    <span class="text-[11px] font-extrabold text-slate-800">Kotak Bank</span>
+                    <span class="text-[9px] text-slate-500 font-semibold">Low EMI</span>
+                </div>
+
+                <div class="bank-chip rounded-2xl border border-slate-200 bg-slate-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-[#0072bc] text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        BAJAJ
+                    </div>
+                    <span class="text-[11px] font-extrabold text-slate-800">Bajaj Finserv</span>
+                    <span class="text-[9px] text-slate-500 font-semibold">Flexi / Reprice</span>
+                </div>
+
+                <div class="bank-chip rounded-2xl border border-emerald-200 bg-emerald-50/70 p-2.5 flex flex-col items-center justify-center text-center">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center mb-1 shadow-sm">
+                        SAME
+                    </div>
+                    <span class="text-[11px] font-extrabold text-emerald-900">Your Bank</span>
+                    <span class="text-[9px] text-emerald-700 font-bold">Internal Cut</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quick AI EMI Simulator Slider on Home -->
+        <section class="ai-card-bg rounded-3xl p-4 border border-blue-200/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-base">🤖</span>
+                    <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wide">AI Instant Savings Preview</h2>
+                </div>
+                <span class="text-[10px] font-extrabold text-blue-700 bg-white px-2.5 py-0.5 rounded-full border border-blue-100">5 Yr Tenure</span>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-600">Select Loan Balance:</span>
+                    <span class="text-emerald-800 font-extrabold" id="homeSliderVal">₹25,00,000</span>
+                </div>
+                <input type="range" id="homeLoanSlider" min="5" max="150" step="5" value="25" oninput="updateHomeAI()"
+                    class="w-full accent-emerald-600 cursor-pointer h-2 bg-white rounded-lg">
+                <div class="flex justify-between text-[10px] text-slate-400 font-semibold mt-0.5">
+                    <span>₹5L</span>
+                    <span>₹50L</span>
+                    <span>₹1 Cr</span>
+                    <span>₹1.5 Cr*</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <div class="bg-white rounded-2xl p-3 border border-slate-200/80">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase">Monthly EMI Drop</span>
+                    <div class="text-base font-extrabold text-emerald-700 mt-0.5" id="homeMonthlySave">Save ₹5,193/mo</div>
+                    <span class="text-[10px] text-slate-500">14% → 9.99%* p.a.</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-slate-200/80">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase">Total Interest Saved</span>
+                    <div class="text-base font-extrabold text-blue-800 mt-0.5" id="homeTotalSave">₹3,11,580*</div>
+                    <span class="text-[10px] text-slate-500">Estimated 5-yr savings</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Primary Action CTA + Share App -->
+        <div class="space-y-2.5 pt-1">
+            <button onclick="switchScreen(2)" class="w-full cta-primary text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-between text-base">
+                <div class="text-left">
+                    <div class="text-sm font-extrabold">Check My Exact AI Offer</div>
+                    <div class="text-[10px] text-emerald-100 font-medium">No CIBIL impact • Takes 30 seconds</div>
+                </div>
+                <span class="bg-white text-emerald-800 font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-sm">
+                    Start →
+                </span>
+            </button>
+
+            <button onclick="shareAppLink()" class="w-full py-3 px-4 rounded-2xl bg-white border border-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 hover:bg-slate-50 active:scale-95 transition">
+                <span>📤 Share This App With A Fellow Doctor</span>
+            </button>
         </div>
     </main>
 
-    <!-- Footer & Disclaimers -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 mt-8">
-        <div class="max-w-2xl mx-auto space-y-2 leading-relaxed">
-            <p class="font-semibold text-slate-300">Important Disclaimers:</p>
-            <p>*Interest rates starting from 9.99% p.a., unsecured loan limits up to ₹1.5 Cr, and 24-hour assessment timelines are indicative and subject to credit profile, CIBIL score, vintage of practice, existing repayment track record, and final bank policy/eligibility criteria.</p>
-            <p>Options include internal rate repricing with your existing lender or balance transfer to reputed banks (such as HDFC Bank), subject to lender approval.</p>
+    <!-- ===================================================================== -->
+    <!-- SCREEN 2: NATIVE DETAILS, SEPARATED BANK/RATE & LIVE AI ANALYZER      -->
+    <!-- ===================================================================== -->
+    <main id="screen2" class="hidden flex-grow p-4 space-y-4 screen-enter">
+        <div class="bg-white rounded-2xl p-3 border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <button onclick="switchScreen(1)" class="text-xs font-extrabold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg bg-slate-100">
+                ← Back
+            </button>
+            <div class="text-center">
+                <div class="text-xs font-extrabold text-slate-900">AI Rate & Limit Check</div>
+                <div class="text-[10px] text-slate-400">Step 2 of 3 • Confidential Desk</div>
+            </div>
+            <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                🔒 Safe
+            </span>
         </div>
+
+        <form id="doctorLoanForm" class="space-y-3.5">
+            <!-- Card A: Doctor Identity -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-extrabold">1</span>
+                    <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Doctor Details</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Doctor Full Name *</label>
+                    <input type="text" id="doctorName" required placeholder="e.g. Dr. Ananya Sharma"
+                        class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Medical Degree *</label>
+                    <div class="grid grid-cols-3 gap-2" id="degreeChips">
+                        <button type="button" onclick="selectDegree(this, 'MBBS')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">MBBS</button>
+                        <button type="button" onclick="selectDegree(this, 'MD / MS / DNB')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">MD / MS</button>
+                        <button type="button" onclick="selectDegree(this, 'DM / MCh')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">DM / MCh</button>
+                        <button type="button" onclick="selectDegree(this, 'BDS / MDS')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">BDS / MDS</button>
+                        <button type="button" onclick="selectDegree(this, 'BAMS / BHMS')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">BAMS/BHMS</button>
+                        <button type="button" onclick="selectDegree(this, 'Other Specialist')" class="deg-btn py-2 px-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">Other</button>
+                    </div>
+                    <input type="hidden" id="qualification" required>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">City or PIN Code *</label>
+                    <input type="text" id="cityPin" required placeholder="e.g. Guwahati / 781001"
+                        class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                </div>
+            </div>
+
+            <!-- Card B: Existing Loan + Live AI Recommendation Box -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold">2</span>
+                    <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Existing Loan Info</span>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Current Loan Amount in Lakhs (₹) *</label>
+                    <input type="number" id="loanLakhs" required min="1" max="500" step="0.5" placeholder="e.g. 20 (for ₹20 Lakh)"
+                        oninput="runLiveAI()"
+                        class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Current Bank Name *</label>
+                        <input type="text" id="currentBank" required placeholder="e.g. ICICI / Bajaj"
+                            oninput="runLiveAI()"
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Interest Rate (%) *</label>
+                        <input type="number" id="currentRate" required min="8" max="30" step="0.1" placeholder="e.g. 14"
+                            oninput="runLiveAI()"
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                    </div>
+                </div>
+
+                <!-- LIVE AI RECOMMENDATION & SAVINGS CARD -->
+                <div id="liveAiBox" class="hidden ai-card-bg rounded-2xl p-3.5 border border-emerald-200 space-y-2 animate-pop">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
+                            <span>🤖 AI Live Analysis</span>
+                        </span>
+                        <span id="aiPriorityTag" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                            PRIORITY CASE
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-800 font-bold" id="aiSavingsHeadline">
+                        Estimated Savings: ₹0
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed" id="aiBankSuggestion">
+                        Enter loan details to see AI routing advice.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Preferred Option</label>
+                    <select id="preferredOption"
+                        class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-xs font-bold text-slate-800">
+                        <option value="Check Both (Same Bank & Reputed Bank like HDFC)">Check Both (Same Bank & Reputed Bank like HDFC)</option>
+                        <option value="Rate Reduction in Same Bank">Rate Reduction in Same Bank</option>
+                        <option value="Transfer to Reputed Bank (HDFC / ICICI / Axis)">Transfer to Reputed Bank (HDFC / ICICI / Axis)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Card C: Contact & Preferred Time -->
+            <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">3</span>
+                    <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Discreet Callback Slot</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Mobile *</label>
+                        <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Best Time to Call *</label>
+                        <select id="preferredTime" required
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-xs font-bold text-slate-800">
+                            <option value="Morning (9 AM - 12 PM)">Morning (9–12)</option>
+                            <option value="Afternoon (1 PM - 4 PM)">Afternoon (1–4)</option>
+                            <option value="Evening (6 PM - 9 PM)" selected>Evening (6–9)</option>
+                            <option value="WhatsApp Message Only First">WhatsApp Only</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-500">🔒 Zero spam guarantee: Advisor Aman Roy will contact you strictly during your selected time slot.</p>
+            </div>
+
+            <button type="submit" id="submitBtn" class="w-full cta-primary text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/25 text-base flex items-center justify-center gap-2">
+                <span>🔓 Unlock Up To ₹1.5 Cr* Offer</span>
+            </button>
+        </form>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 3: UNLOCKED CELEBRATION & AI REPORT SCREEN                     -->
+    <!-- ===================================================================== -->
+    <main id="screen3" class="hidden flex-grow p-4 space-y-4 screen-enter">
+        <section class="unlock-gradient rounded-3xl p-5 text-white text-center shadow-xl relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
+                <span>🎉 UNLOCKED FOR <span id="unlockDoctorName">DOCTOR</span></span>
+            </div>
+
+            <div class="w-24 h-24 mx-auto mb-2 float-anim">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <circle cx="60" cy="60" r="54" fill="#FBBF24" fill-opacity="0.18"/>
+                    <circle cx="60" cy="60" r="42" fill="#10B981"/>
+                    <path d="M42 61L54 73L80 47" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="24" cy="30" r="4" fill="#FBBF24"/>
+                    <circle cx="96" cy="28" r="5" fill="#34D399"/>
+                    <circle cx="94" cy="90" r="4" fill="#FBBF24"/>
+                    <circle cx="26" cy="88" r="3.5" fill="#60A5FA"/>
+                </svg>
+            </div>
+
+            <h2 class="text-2xl font-extrabold leading-tight mb-1">
+                Unlocked Up To <span class="text-amber-300">₹1.5 Crore*</span>
+            </h2>
+            <p class="text-blue-100 text-xs mb-4">
+                Special Doctor Interest Rate Starting At <span class="bg-amber-300 text-slate-900 font-extrabold px-2 py-0.5 rounded-md">9.99%* p.a.</span>
+            </p>
+
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 grid grid-cols-3 items-center">
+                <div>
+                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Old Rate</div>
+                    <div class="text-sm font-extrabold text-rose-300 line-through" id="showOldRate">14% p.a.</div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-[10px] font-bold text-amber-300 uppercase">Target Rate</span>
+                    <span class="text-base font-extrabold text-emerald-300">9.99%* p.a.</span>
+                </div>
+                <div>
+                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Est. Savings</div>
+                    <div class="text-sm font-extrabold text-amber-300" id="showFinalSavings">₹2.4L+*</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Recommendation Summary Box -->
+        <section class="ai-card-bg rounded-3xl p-4 border border-blue-200 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold text-blue-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>🤖 AI Personalized Strategy</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed font-medium" id="finalAiSummary"></p>
+        </section>
+
+        <!-- Hurry Up & Direct Connect Card (Aman Roy - 7002835098) -->
+        <section class="bg-white rounded-3xl p-5 border-2 border-amber-400 shadow-lg space-y-3.5 text-center">
+            <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[11px] font-extrabold px-3 py-1 rounded-full">
+                <span>⏳ HURRY UP • PRIORITY RATE LOCK</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900 leading-snug">
+                Connect Now Or Wait For Our Call!
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Your <strong id="showBankInfo" class="text-slate-900"></strong> case is queued for same-bank & reputed bank (HDFC / ICICI / Axis) rate reduction within <strong>24 hours*</strong>. <strong>Aman Roy</strong> is also reaching out to you strictly during <strong class="text-blue-700" id="showTimeSlot"></strong>.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <a id="whatsappDirectBtn" href="https://wa.me/917002835098" target="_blank"
+                    class="py-3.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95 transition">
+                    <span>💬 WhatsApp Now</span>
+                </a>
+                <a href="tel:+917002835098"
+                    class="py-3.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+                    <span>📞 Call 7002835098</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="text-center pt-1">
+            <button onclick="resetApp()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+                Check Another Loan
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SCREEN 4: BUILT-IN AI DOCTOR LOAN ASSISTANT CHAT                      -->
+    <!-- ===================================================================== -->
+    <main id="screen4" class="hidden flex-grow p-4 flex flex-col justify-between space-y-3 screen-enter">
+        <div class="space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-lg font-extrabold shrink-0">
+                    🤖
+                </div>
+                <div>
+                    <h2 class="text-sm font-extrabold text-slate-900">Doctor Loan AI Assistant</h2>
+                    <p class="text-[11px] text-slate-500">Instant answers on 9.99%* rate, HDFC/same-bank shift & ₹1.5 Cr* limit</p>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="aiChatFeed" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                <div class="bg-white rounded-2xl rounded-tl-none p-3.5 border border-slate-200 text-xs text-slate-700 leading-relaxed shadow-sm">
+                    Hello Doctor! 👋 Ask me anything about reducing your current interest rate, same-bank repricing vs. HDFC/ICICI transfer, or unsecured limits up to ₹1.5 Cr*.
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick AI Prompt Chips & Input -->
+        <div class="space-y-2.5 pt-2">
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="askPresetAI('How can I reduce my 14% loan to 9.99%*?')" class="text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full">
+                    14% → 9.99%* how?
+                </button>
+                <button type="button" onclick="askPresetAI('Same bank vs HDFC Bank transfer — which is better?')" class="text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-full">
+                    Same bank vs HDFC?
+                </button>
+                <button type="button" onclick="askPresetAI('Will checking affect my CIBIL score?')" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-full">
+                    CIBIL impact?
+                </button>
+                <button type="button" onclick="askPresetAI('What documents are needed for ₹15L+ doctor loan?')" class="text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200 px-3 py-1.5 rounded-full">
+                    Documents needed?
+                </button>
+            </div>
+
+            <form onsubmit="handleAiChat(event)" class="flex gap-2">
+                <input type="text" id="aiUserInput" placeholder="Ask a question..."
+                    class="flex-grow px-4 py-3 rounded-2xl bg-white border border-slate-300 text-xs font-semibold outline-none focus:ring-2 focus:ring-emerald-600">
+                <button type="submit" class="px-4 py-3 cta-primary text-white font-extrabold rounded-2xl text-xs">
+                    Ask
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Disclaimers -->
+    <footer class="px-4 py-4 text-[10px] text-slate-500 leading-relaxed border-t border-slate-200/80 bg-slate-100/70">
+        <p class="font-bold text-slate-700 mb-0.5">Important Disclaimers:</p>
+        <p>*9.99% p.a. rate, unsecured limits up to ₹1.5 Cr, AI savings projections, and 24-hour assessment timelines are indicative and subject to credit profile, CIBIL score, practice vintage, repayment history, and bank policy/eligibility. Options include internal repricing or balance transfer to reputed banks (HDFC Bank, ICICI Bank, Axis Bank, etc.). Dedicated Desk: Aman Roy (+91 7002835098).</p>
     </footer>
 
-    <!-- Modal Helper Script -->
-    <script>
-        function closeModal() {
-            document.getElementById('welcomeModal').classList.add('hidden');
-        }
-        function resetForm() {
-            document.getElementById('doctorLoanForm').reset();
-            document.getElementById('doctorLoanForm').classList.remove('hidden');
-            document.getElementById('successBox').classList.add('hidden');
-        }
-    </script>
+    <!-- Native Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 flex items-center justify-around z-40">
+        <button onclick="switchScreen(1)" id="navHome" class="flex flex-col items-center gap-0.5 text-emerald-700">
+            <span class="text-lg">🏠</span>
+            <span class="text-[10px] font-extrabold">Offers</span>
+        </button>
+        <button onclick="switchScreen(2)" id="navCheck" class="flex flex-col items-center gap-0.5 text-slate-400">
+            <span class="text-lg">⚡</span>
+            <span class="text-[10px] font-bold">Rate Check</span>
+        </button>
+        <button onclick="switchScreen(4)" id="navAi" class="flex flex-col items-center gap-0.5 text-slate-400">
+            <span class="text-lg">🤖</span>
+            <span class="text-[10px] font-bold">AI Assistant</span>
+        </button>
+        <a href="https://wa.me/917002835098" target="_blank" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-700">
+            <span class="text-lg">💬</span>
+            <span class="text-[10px] font-bold">Aman Desk</span>
+        </a>
+    </nav>
+</div>
 
-    <!-- Firebase SDK & Firestore Integration -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+<script>
+    function closeWelcomeModal() {
+        document.getElementById('welcomeModal').classList.add('hidden');
+    }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyB8nbt_uDXIGk1rI57udULyL2HZRsG4eGk",
-            authDomain: "doctor-loan-d60b3.firebaseapp.com",
-            projectId: "doctor-loan-d60b3",
-            storageBucket: "doctor-loan-d60b3.firebasestorage.app",
-            messagingSenderId: "312283124736",
-            appId: "1:312283124736:web:ac1f128df0b3181b1a34e5",
-            measurementId: "G-QN51ZRNH8E"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        const form = document.getElementById('doctorLoanForm');
-        const submitBtn = document.getElementById('submitBtn');
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Saving Securely...</span>';
-
-            const doctorName = document.getElementById('doctorName').value.trim();
-            const qualification = document.getElementById('qualification').value;
-            const cityPin = document.getElementById('cityPin').value.trim();
-            const loanAmount = document.getElementById('loanAmount').value.trim();
-            const currentBankRate = document.getElementById('currentBankRate').value.trim();
-            const mobileNumber = document.getElementById('mobileNumber').value.trim();
-            const preferredTime = document.getElementById('preferredTime').value;
-            const preferredOption = document.getElementById('preferredOption').value;
-
-            try {
-                await addDoc(collection(db, "doctor_leads"), {
-                    doctorName,
-                    qualification,
-                    cityPin,
-                    loanAmount,
-                    currentBankRate,
-                    mobileNumber,
-                    preferredTime,
-                    preferredOption,
-                    createdAt: serverTimestamp(),
-                    status: "New Lead"
-                });
-
-                document.getElementById('confirmName').textContent = doctorName;
-                document.getElementById('confirmTime').textContent = preferredTime;
-                form.classList.add('hidden');
-                document.getElementById('successBox').classList.remove('hidden');
-            } catch (error) {
-                console.error("Error saving lead:", error);
-                alert("Network issue while submitting. Please try again.");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Submit for Discreet Rate Check</span>';
-            }
+    function switchScreen(num) {
+        [1, 2, 3, 4].forEach(n => {
+            document.getElementById('screen' + n).classList.add('hidden');
         });
-    </script>
+        document.getElementById('screen' + num).classList.remove('hidden');
+
+        document.getElementById('navHome').className = num === 1 ? 'flex flex-col items-center gap-0.5 text-emerald-700' : 'flex flex-col items-center gap-0.5 text-slate-400';
+        document.getElementById('navCheck').className = num === 2 ? 'flex flex-col items-center gap-0.5 text-emerald-700' : 'flex flex-col items-center gap-0.5 text-slate-400';
+        document.getElementById('navAi').className = num === 4 ? 'flex flex-col items-center gap-0.5 text-emerald-700' : 'flex flex-col items-center gap-0.5 text-slate-400';
+        window.scrollTo(0, 0);
+    }
+
+    function selectDegree(btn, val) {
+        document.querySelectorAll('.deg-btn').forEach(b => {
+            b.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+            b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        });
+        btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        document.getElementById('qualification').value = val;
+    }
+
+    function calcEmi(principal, annualRate, months) {
+        const r = annualRate / 12 / 100;
+        return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+
+    function updateHomeAI() {
+        const lakhs = parseFloat(document.getElementById('homeLoanSlider').value) || 25;
+        const principal = lakhs * 100000;
+        document.getElementById('homeSliderVal').textContent = lakhs >= 100 ? `₹${(lakhs/100).toFixed(2)} Crore` : `₹${lakhs} Lakh`;
+
+        const emiOld = calcEmi(principal, 14, 60);
+        const emiNew = calcEmi(principal, 9.99, 60);
+        const monthlyDiff = Math.max(0, Math.round(emiOld - emiNew));
+        const totalDiff = monthlyDiff * 60;
+
+        document.getElementById('homeMonthlySave').textContent = `Save ₹${monthlyDiff.toLocaleString('en-IN')}/mo`;
+        document.getElementById('homeTotalSave').textContent = `₹${totalDiff.toLocaleString('en-IN')}*`;
+    }
+
+    let computedAiSummary = "";
+    let computedTotalSavingsStr = "₹2.5L+*";
+
+    function runLiveAI() {
+        const lakhs = parseFloat(document.getElementById('loanLakhs').value);
+        const rate = parseFloat(document.getElementById('currentRate').value);
+        const bank = (document.getElementById('currentBank').value || '').trim();
+        const box = document.getElementById('liveAiBox');
+
+        if (!lakhs || !rate || rate <= 10) {
+            box.classList.add('hidden');
+            return;
+        }
+
+        box.classList.remove('hidden');
+        const principal = lakhs * 100000;
+        const emiOld = calcEmi(principal, rate, 60);
+        const emiNew = calcEmi(principal, 9.99, 60);
+        const monthlyDiff = Math.max(0, Math.round(emiOld - emiNew));
+        const totalDiff = monthlyDiff * 60;
+        computedTotalSavingsStr = `₹${(totalDiff / 100000).toFixed(2)}L*`;
+
+        const tag = document.getElementById('aiPriorityTag');
+        if (lakhs >= 15) {
+            tag.textContent = "₹15L+ VIP PRIORITY";
+            tag.className = "text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900";
+        } else {
+            tag.textContent = "ELIGIBLE FOR DROP";
+            tag.className = "text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900";
+        }
+
+        document.getElementById('aiSavingsHeadline').textContent = `Est. Savings: ₹${monthlyDiff.toLocaleString('en-IN')}/mo (~₹${totalDiff.toLocaleString('en-IN')}* over 5 yrs)`;
+
+        let advice = "";
+        if (bank.toLowerCase().includes("bajaj") || bank.toLowerCase().includes("nbfc") || rate >= 13.5) {
+            advice = `AI Recommendation: Moving your ₹${lakhs}L loan from ${bank || 'your current lender'} (${rate}%) to a reputed bank like HDFC Bank or ICICI Bank at up to 9.99%* p.a. gives maximum interest savings, plus top-up eligibility up to ₹1.5 Cr*.`;
+        } else {
+            advice = `AI Recommendation: Your ₹${lakhs}L loan qualifies for both internal rate repricing in ${bank || 'your same bank'} and balance transfer to HDFC / Axis Bank starting up to 9.99%* p.a.`;
+        }
+        computedAiSummary = advice;
+        document.getElementById('aiBankSuggestion').textContent = advice;
+    }
+
+    function getAiBotReply(question) {
+        const q = question.toLowerCase();
+        if (q.includes("14") || q.includes("reduce") || q.includes("9.99") || q.includes("how")) {
+            return "Doctors qualify for special institutional rate grids (starting up to 9.99%* p.a.). We compare internal rate reduction with your current lender alongside zero-hassle balance transfer options to reputed banks like HDFC, ICICI, or Axis Bank—especially prioritized for ₹15 Lakh+ cases.";
+        }
+        if (q.includes("hdfc") || q.includes("same bank") || q.includes("transfer")) {
+            return "If your current lender agrees to internal repricing, you save transfer paperwork. However, if you are with an NBFC or paying 13%–16%, shifting to HDFC Bank or ICICI Bank typically cuts your EMI immediately and unlocks higher top-up limits up to ₹1.5 Cr*.";
+        }
+        if (q.includes("cibil") || q.includes("score") || q.includes("spam")) {
+            return "Checking eligibility here does NOT trigger a hard CIBIL inquiry. Your details stay 100% confidential with Advisor Aman Roy, and we only connect during your chosen time slot.";
+        }
+        if (q.includes("document") || q.includes("kyc")) {
+            return "For doctors (MBBS/MD/MS/DM/BDS), usually only basic KYC (PAN, Aadhaar), Medical Registration Certificate, latest loan repayment track/SOA, and 6-month bank statement are needed.";
+        }
+        return "Great question! Based on your degree and existing loan balance (₹15L+ gets priority desk handling), we check both same-bank rate cuts and reputed bank offers up to 9.99%* p.a. Tap 'Rate Check' below or message Advisor Aman Roy (+91 7002835098) for an exact quote within 24 hours*.";
+    }
+
+    function appendChat(sender, text) {
+        const feed = document.getElementById('aiChatFeed');
+        const bubble = document.createElement('div');
+        if (sender === 'user') {
+            bubble.className = "ml-auto max-w-[82%] bg-emerald-700 text-white rounded-2xl rounded-tr-none p-3 text-xs font-medium shadow-sm";
+        } else {
+            bubble.className = "mr-auto max-w-[88%] bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-none p-3.5 text-xs leading-relaxed shadow-sm";
+        }
+        bubble.textContent = text;
+        feed.appendChild(bubble);
+        feed.scrollTop = feed.scrollHeight;
+    }
+
+    function askPresetAI(q) {
+        appendChat('user', q);
+        setTimeout(() => appendChat('ai', getAiBotReply(q)), 250);
+    }
+
+    function handleAiChat(e) {
+        e.preventDefault();
+        const input = document.getElementById('aiUserInput');
+        const q = input.value.trim();
+        if (!q) return;
+        appendChat('user', q);
+        input.value = '';
+        setTimeout(() => appendChat('ai', getAiBotReply(q)), 250);
+    }
+
+    function resetApp() {
+        document.getElementById('doctorLoanForm').reset();
+        document.getElementById('liveAiBox').classList.add('hidden');
+        document.querySelectorAll('.deg-btn').forEach(b => {
+            b.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+            b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        });
+        document.getElementById('qualification').value = '';
+        switchScreen(1);
+    }
+
+    function shareAppLink() {
+        const shareText = encodeURIComponent(
+            "Doctor Special: Reduce Existing Loan Rate\n\n" +
+            "Check discreetly (without awkwardness or spam calls) if your existing high-interest loan (~14% p.a.) qualifies for a lower rate starting up to 9.99%* p.a. & unsecured limits up to ₹1.5 Cr* (same bank or reputed banks like HDFC Bank).\n\n" +
+            "Check here: https://amanroy030892-netizen.github.io/doctor-loan-rate-check/\n" +
+            "Direct Desk (Aman Roy): +91 7002835098"
+        );
+        window.open(`https://wa.me/?text=${shareText}`, '_blank');
+    }
+</script>
+
+<!-- Firebase Firestore Integration -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyB8nbt_uDXIGk1rI57udULyL2HZRsG4eGk",
+        authDomain: "doctor-loan-d60b3.firebaseapp.com",
+        projectId: "doctor-loan-d60b3",
+        storageBucket: "doctor-loan-d60b3.firebasestorage.app",
+        messagingSenderId: "312283124736",
+        appId: "1:312283124736:web:ac1f128df0b3181b1a34e5",
+        measurementId: "G-QN51ZRNH8E"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById('doctorLoanForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const qualification = document.getElementById('qualification').value;
+        if (!qualification) {
+            alert("Please select your Medical Degree first.");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Unlocking Your AI Offer...</span>';
+
+        const doctorName = document.getElementById('doctorName').value.trim();
+        const cityPin = document.getElementById('cityPin').value.trim();
+        const lakhsVal = document.getElementById('loanLakhs').value.trim();
+        const loanAmount = `₹${lakhsVal} Lakh`;
+        const currentBank = document.getElementById('currentBank').value.trim();
+        const currentRate = document.getElementById('currentRate').value.trim();
+        const mobileNumber = document.getElementById('mobileNumber').value.trim();
+        const preferredTime = document.getElementById('preferredTime').value;
+        const preferredOption = document.getElementById('preferredOption').value;
+
+        try {
+            await addDoc(collection(db, "doctor_leads"), {
+                doctorName,
+                qualification,
+                cityPin,
+                loanAmount,
+                currentBank,
+                currentRate: currentRate + "%",
+                mobileNumber,
+                preferredTime,
+                preferredOption,
+                aiSummary: computedAiSummary || "Eligible for 9.99%* Doctor Special review",
+                createdAt: serverTimestamp(),
+                status: "Unlocked Lead"
+            });
+
+            document.getElementById('unlockDoctorName').textContent = doctorName;
+            document.getElementById('showOldRate').textContent = currentRate + '% p.a.';
+            document.getElementById('showFinalSavings').textContent = computedTotalSavingsStr;
+            document.getElementById('showBankInfo').textContent = `${currentBank} (${loanAmount})`;
+            document.getElementById('showTimeSlot').textContent = preferredTime;
+            document.getElementById('finalAiSummary').textContent = computedAiSummary || `Your ${loanAmount} loan with ${currentBank} at ${currentRate}% qualifies for same-bank repricing or balance transfer to HDFC / ICICI Bank starting up to 9.99%* p.a.`;
+
+            const waMsg = encodeURIComponent(`Hi Aman Roy, I am ${doctorName} (${qualification}). I just unlocked the Doctor Special AI rate offer for my ${loanAmount} loan with ${currentBank} (${currentRate}%). Please share the 9.99%* rate reduction details.`);
+            document.getElementById('whatsappDirectBtn').href = `https://wa.me/917002835098?text=${waMsg}`;
+
+            switchScreen(3);
+        } catch (error) {
+            console.error("Error saving lead:", error);
+            alert("Network issue while saving. Please try again.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>🔓 Unlock Up To ₹1.5 Cr* Offer</span>';
+        }
+    });
+</script>
 </body>
 </html>
