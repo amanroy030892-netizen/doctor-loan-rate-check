@@ -100,20 +100,20 @@
             </button>
 
             <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[10px] font-extrabold px-3 py-1 rounded-full mb-2.5 uppercase tracking-wider">
-                <span>⚡ EXCLUSIVE DOCTOR LOAN OFFER</span>
+                <span>⚡ DOCTOR EXCLUSIVE PRIVILEGE</span>
             </div>
 
             <h2 class="text-xl font-extrabold text-slate-900 leading-snug mb-2">
-                Balance Transfer (BT) Any Bank Loan Or Take A New Loan At Low Rate!
+                Stop Overpaying High Interest! BT Any Bank Loan Or Take A New Loan @ <span class="text-emerald-700">9.99%*</span>
             </h2>
 
             <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                Reduce interest on your existing bank loan (BT / Same-Bank Repricing) or take a fresh doctor loan — starting up to <strong class="text-emerald-700">9.99%* p.a.</strong> with limits up to <strong class="text-slate-900">₹1.5 Crore*</strong>.
+                Most doctors unknowingly keep paying <strong>13%–16%</strong> on regular loans even though medical degrees qualify for special <strong>Doctor Prime</strong> rates starting up to <strong class="text-emerald-700">9.99%* p.a.</strong> & limits up to <strong class="text-slate-900">₹1.5 Crore*</strong>.
             </p>
 
             <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3 text-[11px] text-slate-700 space-y-1.5 mb-4">
                 <p>✅ <strong>Any Bank BT or New Loan:</strong> HDFC, ICICI, Axis, Kotak, Bajaj & Same-Bank options.</p>
-                <p>✅ <strong>AI Instant Rate Drop:</strong> Type any current rate (11, 11.2, 14, etc.) & AI calculates exact savings.</p>
+                <p>✅ <strong>Smart AI Loss & Savings Detector:</strong> See how much extra interest you save every month.</p>
                 <p>✅ <strong>100% Confidential:</strong> Zero CIBIL impact • Advisor <strong>Aman</strong> (7002835098).</p>
             </div>
 
@@ -177,7 +177,7 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- MAIN FORM SCREEN (DIRECTLY VISIBLE AFTER POP-UP DISMISSES)            -->
+    <!-- MAIN FORM SCREEN                                                      -->
     <!-- ===================================================================== -->
     <main id="formScreen" class="flex-grow p-4 space-y-4 screen-enter">
         <!-- Compact Offer Banner -->
@@ -191,7 +191,7 @@
                         Reduce Rate Up To <span class="text-amber-300">9.99%* p.a.</span> & Unlock <span class="text-amber-300">₹1.5 Crore*</span>
                     </h1>
                     <p class="text-emerald-100 text-[11px] leading-relaxed">
-                        Type any existing interest rate (e.g. 11, 11.2, 14%) — our AI calculates your exact savings instantly.
+                        Enter exact rupees (e.g. 4200000) & any interest rate (e.g. 13, 13.75) — AI detects Lakhs/Crores & calculates your savings.
                     </p>
                 </div>
                 <div class="w-16 h-20 shrink-0 float-anim">
@@ -269,25 +269,28 @@
                 </div>
             </div>
 
-            <!-- Card 2: Existing Loan Details (FREE TEXT INPUT FOR ANY NUMBER/DECIMAL, NO BUTTONS) -->
+            <!-- Card 2: Existing Loan Details -->
             <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
                 <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-extrabold">2</span>
                     <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Existing Loan & Rate</span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Loan Amount (₹ Lakh) *</label>
-                        <input type="text" inputmode="decimal" id="loanLakhs" placeholder="e.g. 20 or 15.5"
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Loan Amount (₹) *</label>
+                        <input type="text" inputmode="numeric" id="loanAmountRaw" placeholder="e.g. 4200000"
                             oninput="runLiveAI()"
-                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-bold">
+                        <div id="liveAmountWords" class="mt-1 text-[11px] font-extrabold text-emerald-700 min-h-[16px]">
+                            Type amount with zeros (e.g. 4200000 = ₹42 Lakh)
+                        </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tenure (Years)</label>
-                        <input type="text" inputmode="numeric" id="loanYears" value="5" placeholder="e.g. 5"
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Tenure (Yrs)</label>
+                        <input type="text" inputmode="numeric" id="loanYears" value="5" placeholder="5"
                             oninput="runLiveAI()"
-                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                            class="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-bold text-center">
                     </div>
                 </div>
 
@@ -300,16 +303,17 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1" id="rateFieldLabel">Interest Rate (%) *</label>
-                        <input type="text" inputmode="decimal" id="currentRate" placeholder="e.g. 11 or 11.2"
+                        <input type="text" inputmode="decimal" id="currentRate" placeholder="e.g. 13 or 13.75"
                             oninput="runLiveAI()"
-                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-semibold">
+                            class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none text-sm font-bold">
+                        <div id="liveRateConfirm" class="mt-1 text-[11px] font-extrabold text-blue-700 min-h-[16px]"></div>
                     </div>
                 </div>
 
                 <!-- Live AI Calculation Preview -->
                 <div id="liveAiBox" class="hidden ai-card-bg rounded-2xl p-3 border border-emerald-200 space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-extrabold text-emerald-800 uppercase">🤖 AI Live Savings Calculation</span>
+                        <span class="text-[10px] font-extrabold text-emerald-800 uppercase">🤖 AI Live Loss & Savings Check</span>
                         <span id="aiPriorityTag" class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">9.99%* ELIGIBLE</span>
                     </div>
                     <div class="text-xs text-slate-900 font-extrabold" id="aiSavingsHeadline"></div>
@@ -354,6 +358,19 @@
                 <p id="formErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
             </div>
 
+            <!-- WHY DOCTORS MUST DO BT NOW (PERSUASIVE SALES CARD BEFORE UNLOCK) -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-4 shadow-md space-y-2.5 border border-slate-700">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">💡</span>
+                    <h3 class="text-xs font-extrabold text-amber-300 uppercase tracking-wider">Why Smart Doctors Switch (BT) Immediately?</h3>
+                </div>
+                <div class="space-y-2 text-[11px] text-slate-200 leading-relaxed">
+                    <p>• <strong class="text-white">Stop Daily Interest Loss:</strong> Every month you delay BT on a 13%–15% loan, thousands of rupees go straight to bank profit instead of your clinic or family savings.</p>
+                    <p>• <strong class="text-white">Same Tenure, Lower EMI + Extra Top-Up:</strong> Keep your existing remaining tenure, cut your monthly EMI immediately, and unlock up to <strong class="text-amber-300">₹1.5 Cr*</strong> extra funds if needed.</p>
+                    <p>• <strong class="text-white">Zero Hassle Doorstep / Digital Process:</strong> No clinic disruption—our dedicated Doctor Desk handles the entire transfer smoothly.</p>
+                </div>
+            </div>
+
             <!-- UNLOCK CTA BUTTON -->
             <button type="submit" id="submitBtn" class="w-full cta-primary text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/30 text-base flex items-center justify-center gap-2">
                 <span>🔓 UNLOCK MY OFFER NOW</span>
@@ -365,42 +382,111 @@
     <!-- FINAL UNLOCKED SCREEN (SHOWS AFTER BALLOON POPS)                      -->
     <!-- ===================================================================== -->
     <main id="unlockedScreen" class="hidden flex-grow p-4 space-y-4 screen-enter">
-        <!-- Unlocked Hero Banner -->
+        <!-- Crisp High-Impact Unlocked Summary Card -->
         <section class="unlock-gradient rounded-3xl p-5 text-white text-center shadow-xl relative overflow-hidden">
             <div class="inline-flex items-center gap-1.5 bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-3">
-                <span>🎊 CONGRATULATIONS, <span id="unlockDoctorName">DOCTOR</span>!</span>
+                <span>🎊 UNLOCKED FOR <span id="unlockDoctorName">DOCTOR</span></span>
             </div>
 
-            <div class="w-20 h-20 mx-auto mb-2 float-anim">
+            <div class="w-16 h-16 mx-auto mb-2 float-anim">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                     <circle cx="60" cy="60" r="54" fill="#FBBF24" fill-opacity="0.22"/>
                     <circle cx="60" cy="60" r="42" fill="#10B981"/>
                     <path d="M42 61L54 73L80 47" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="24" cy="30" r="4" fill="#FBBF24"/>
-                    <circle cx="96" cy="28" r="5" fill="#34D399"/>
-                    <circle cx="94" cy="90" r="4" fill="#FBBF24"/>
                 </svg>
             </div>
 
             <h2 class="text-2xl font-extrabold leading-tight mb-1">
-                You Are Unlocked Up To <span class="text-amber-300">₹1.5 Crore*</span>
+                Unlocked Up To <span class="text-amber-300">₹1.5 Crore*</span>
             </h2>
-            <p class="text-blue-100 text-xs mb-4">
-                Special Doctor Rate Starting Up To <span class="bg-amber-300 text-slate-950 font-extrabold px-2 py-0.5 rounded-md" id="showUnlockedRateBadge">9.99%* p.a.</span>
+            <p class="text-blue-100 text-xs mb-3.5">
+                Doctor Special Rate: <span class="bg-amber-300 text-slate-950 font-extrabold px-2 py-0.5 rounded-md" id="showUnlockedRateBadge">9.99%* p.a.</span>
             </p>
 
-            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 grid grid-cols-3 items-center">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 grid grid-cols-3 items-center mb-3">
                 <div>
-                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Input Rate</div>
-                    <div class="text-sm font-extrabold text-rose-300 line-through" id="showOldRate">11.2% p.a.</div>
+                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Current</div>
+                    <div class="text-sm font-extrabold text-rose-300 line-through" id="showOldRate">13.75%</div>
                 </div>
                 <div class="flex flex-col items-center">
-                    <span class="text-[10px] font-bold text-amber-300 uppercase">Unlocked Rate</span>
-                    <span class="text-base font-extrabold text-emerald-300" id="showTargetRate">9.99%* p.a.</span>
+                    <span class="text-[10px] font-bold text-amber-300 uppercase">New Rate</span>
+                    <span class="text-base font-extrabold text-emerald-300" id="showTargetRate">9.99%*</span>
                 </div>
                 <div>
-                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Total Saved</div>
-                    <div class="text-sm font-extrabold text-amber-300" id="showFinalSavings">₹1.25L+*</div>
+                    <div class="text-[10px] text-blue-200 uppercase font-semibold">Your Benefit</div>
+                    <div class="text-sm font-extrabold text-amber-300" id="showFinalSavings">₹4.78L*</div>
+                </div>
+            </div>
+
+            <!-- Short Crisp Benefit Highlight Box -->
+            <div class="bg-emerald-500/20 border border-emerald-300/30 rounded-2xl p-3 text-left text-xs text-white space-y-1">
+                <p class="font-extrabold text-amber-300" id="crispBenefitHeadline">✨ Direct Benefit: Save ₹7,966 every month!</p>
+                <p class="text-[11px] text-blue-100" id="crispBenefitSub">On your ₹42 Lakh loan, shifting to 9.99%* p.a. saves ₹95,592/year with zero CIBIL impact.</p>
+            </div>
+        </section>
+
+        <!-- Immediate Action Card -->
+        <section class="bg-white rounded-3xl p-4 border-2 border-amber-400 shadow-lg space-y-3 text-center">
+            <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[10px] font-extrabold px-3 py-1 rounded-full">
+                <span>⏳ HURRY UP • LOCK THIS 9.99%* OFFER NOW</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+                Your <strong id="showBankInfo" class="text-slate-900"></strong> case is prioritized for same-bank & reputed bank (HDFC / ICICI / Axis / Kotak) approval in <strong>24 hours*</strong>. Advisor <strong>Aman</strong> will connect strictly during <strong class="text-blue-700" id="showTimeSlot"></strong>.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <a id="whatsappDirectBtn" href="https://wa.me/917002835098" target="_blank"
+                    class="py-3.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95 transition">
+                    <span>💬 Claim on WhatsApp</span>
+                </a>
+                <a href="tel:+917002835098"
+                    class="py-3.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+                    <span>📞 Call 7002835098</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- WHY YOU SHOULD NOT DELAY THIS BT (4 POWERFUL SALES REASONS) -->
+        <section class="bg-white rounded-3xl p-5 border border-emerald-200 shadow-md space-y-3">
+            <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
+                <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base">🎯</span>
+                <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wide">Why Doing BT Now Is Crucial For You</h3>
+                    <p class="text-[10px] text-slate-500">4 Financial Advantages Doctors Gain Immediately</p>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs text-slate-700">
+                <div class="flex items-start gap-2.5 bg-rose-50/70 p-2.5 rounded-2xl border border-rose-100">
+                    <span class="text-base shrink-0">🛑</span>
+                    <div>
+                        <p class="font-extrabold text-rose-900">1. Stop Paying "Penalty" Interest to Old Bank</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Old banks rarely reduce rates automatically for existing customers—even when new Doctor Prime slabs drop to <strong>9.99%*</strong>. BT forces your interest cost down immediately.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 bg-emerald-50/70 p-2.5 rounded-2xl border border-emerald-100">
+                    <span class="text-base shrink-0">💰</span>
+                    <div>
+                        <p class="font-extrabold text-emerald-900">2. Pure Tax-Free Monthly Cashflow Boost</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5" id="btReasonCashflow">Saving thousands every month on EMI is equivalent to earning extra clinical income without working a single extra hour.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 bg-blue-50/70 p-2.5 rounded-2xl border border-blue-100">
+                    <span class="text-base shrink-0">🏥</span>
+                    <div>
+                        <p class="font-extrabold text-blue-900">3. Unlock Extra Clinic / Equipment Top-Up (Up to ₹1.5 Cr*)</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Along with lowering your old loan rate, reputed banks offer parallel unsecured top-up funds for clinic upgrade or high-cost debt consolidation.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-2.5 bg-amber-50/70 p-2.5 rounded-2xl border border-amber-100">
+                    <span class="text-base shrink-0">⚡</span>
+                    <div>
+                        <p class="font-extrabold text-amber-900">4. Zero Clinic Disruption • 24-Hour* Desk</p>
+                        <p class="text-[11px] text-slate-600 mt-0.5">Minimal doctor KYC (Degree + Track Record). No collateral or guarantor needed—handled discreetly by Advisor <strong>Aman</strong>.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -411,8 +497,8 @@
                 <div class="flex items-center gap-2">
                     <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base">🤖</span>
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wide">AI Financial Impact Report</h3>
-                        <p class="text-[10px] text-slate-500">Breakdown for <span id="reportDocName" class="font-bold text-slate-700"></span></p>
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wide">AI Savings Breakdown</h3>
+                        <p class="text-[10px] text-slate-500">For <span id="reportDocName" class="font-bold text-slate-700"></span></p>
                     </div>
                 </div>
                 <button onclick="scrollToChart()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-[11px] border border-blue-200 transition">
@@ -431,8 +517,8 @@
 
                 <div class="space-y-1">
                     <div class="flex justify-between text-[11px] font-bold">
-                        <span class="text-rose-700" id="chartOldLabel">Current @ 11.2%</span>
-                        <span class="text-slate-900" id="chartOldEmi">₹43,682 / mo</span>
+                        <span class="text-rose-700" id="chartOldLabel">Current @ 13.75%</span>
+                        <span class="text-slate-900" id="chartOldEmi">₹97,181 / mo</span>
                     </div>
                     <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
                         <div class="h-full bg-rose-500 rounded-full" style="width: 100%"></div>
@@ -442,7 +528,7 @@
                 <div class="space-y-1">
                     <div class="flex justify-between text-[11px] font-bold">
                         <span class="text-emerald-700" id="chartNewLabel">Doctor Special @ 9.99%*</span>
-                        <span class="text-emerald-800 font-extrabold" id="chartNewEmi">₹42,484 / mo</span>
+                        <span class="text-emerald-800 font-extrabold" id="chartNewEmi">₹89,215 / mo</span>
                     </div>
                     <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
                         <div id="chartNewBar" class="h-full bg-emerald-600 rounded-full transition-all duration-700" style="width: 85%"></div>
@@ -451,32 +537,8 @@
 
                 <div class="bg-emerald-100/80 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
                     <span class="font-bold text-emerald-950">Net Pocket Savings:</span>
-                    <span class="font-extrabold text-emerald-800" id="chartNetPocket">₹1,198/mo (₹71,880* Total)</span>
+                    <span class="font-extrabold text-emerald-800" id="chartNetPocket">₹7,966/mo (₹4,77,960* Total)</span>
                 </div>
-            </div>
-        </section>
-
-        <!-- Hurry Up & Direct Connect Card (Single Name: Aman - 7002835098) -->
-        <section class="bg-white rounded-3xl p-5 border-2 border-amber-400 shadow-lg space-y-3.5 text-center">
-            <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 text-[11px] font-extrabold px-3 py-1 rounded-full">
-                <span>⏳ HURRY UP • PRIORITY LOCK WINDOW</span>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900 leading-snug">
-                Connect Now Or Wait For Our Priority Call!
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-                Your <strong id="showBankInfo" class="text-slate-900"></strong> request is queued for same-bank & reputed bank (HDFC / ICICI / Axis / Kotak) approval within <strong>24 hours*</strong>. Advisor <strong>Aman</strong> will also connect strictly during <strong class="text-blue-700" id="showTimeSlot"></strong>.
-            </p>
-
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <a id="whatsappDirectBtn" href="https://wa.me/917002835098" target="_blank"
-                    class="py-3.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/20 active:scale-95 transition">
-                    <span>💬 WhatsApp Aman</span>
-                </a>
-                <a href="tel:+917002835098"
-                    class="py-3.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-extrabold rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
-                    <span>📞 Call 7002835098</span>
-                </a>
             </div>
         </section>
 
@@ -498,24 +560,24 @@
                 </div>
                 <div>
                     <h2 class="text-sm font-extrabold text-slate-900">Doctor Loan AI Assistant</h2>
-                    <p class="text-[11px] text-slate-500">Ask about BT, New Doctor Loan, 9.99%* rate & ₹1.5 Cr* limit</p>
+                    <p class="text-[11px] text-slate-500">Ask why BT saves lakhs, 9.99%* rate & ₹1.5 Cr* limit</p>
                 </div>
             </div>
 
             <div id="aiChatFeed" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
                 <div class="bg-white rounded-2xl rounded-tl-none p-3.5 border border-slate-200 text-xs text-slate-700 leading-relaxed shadow-sm">
-                    Hello Doctor! 👋 Ask me anything about Balance Transfer (BT) of your existing bank loan or taking a fresh doctor loan starting up to 9.99%* p.a. & up to ₹1.5 Crore*.
+                    Hello Doctor! 👋 Ask me why Balance Transfer (BT) is one of the smartest financial moves for doctors paying 11%–16% interest, or check your eligibility up to ₹1.5 Crore* at 9.99%* p.a.
                 </div>
             </div>
         </div>
 
         <div class="space-y-2.5 pt-2">
             <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="askPresetAI('Can I do BT of any bank loan or take a new loan?')" class="text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full">
-                    BT vs New Loan?
+                <button type="button" onclick="askPresetAI('Why should I do BT of my existing loan?')" class="text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full">
+                    Why do BT now?
                 </button>
-                <button type="button" onclick="askPresetAI('My rate is 11% or 11.2% — how much will it drop?')" class="text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-full">
-                    11% / 11.2% drop?
+                <button type="button" onclick="askPresetAI('Is BT process complicated or time-consuming for doctors?')" class="text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1.5 rounded-full">
+                    Is BT hassle-free?
                 </button>
                 <button type="button" onclick="askPresetAI('Will checking affect my CIBIL score?')" class="text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-full">
                     CIBIL impact?
@@ -546,7 +608,7 @@
         </button>
         <button onclick="showView('aiChatScreen')" id="navAi" class="flex flex-col items-center gap-0.5 text-slate-400">
             <span class="text-lg">🤖</span>
-            <span class="text-[10px] font-bold">AI Assistant</span>
+            <span class="text-[10px] font-bold">Why BT (AI)</span>
         </button>
         <button onclick="shareAppLink()" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-700">
             <span class="text-lg">📤</span>
@@ -560,7 +622,6 @@
 </div>
 
 <script>
-    // Auto-dismiss welcome offer pop-up after 5.5s or immediately on tap
     const welcomeTimer = setTimeout(() => {
         dismissWelcomeModal();
     }, 5500);
@@ -596,13 +657,14 @@
             btnNew.className = "py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold text-center transition";
             document.getElementById('bankFieldLabel').textContent = "Current Bank Name *";
             document.getElementById('rateFieldLabel').textContent = "Interest Rate (%) *";
-            document.getElementById('currentRate').placeholder = "e.g. 11 or 11.2";
         } else {
             btnNew.className = "py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-xs font-extrabold text-center transition";
             btnBT.className = "py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-extrabold text-center transition";
             document.getElementById('bankFieldLabel').textContent = "Preferred / Primary Bank *";
             document.getElementById('rateFieldLabel').textContent = "Benchmark Rate (%) *";
-            document.getElementById('currentRate').value = document.getElementById('currentRate').value || "13.5";
+            if (!document.getElementById('currentRate').value) {
+                document.getElementById('currentRate').value = "13.5";
+            }
             runLiveAI();
         }
     }
@@ -617,12 +679,30 @@
         document.getElementById('qualification').value = val;
     }
 
-    function parseCleanDecimal(str) {
+    function parseCleanNumber(str) {
         if (!str) return NaN;
-        const cleaned = String(str).replace(/[^0-9.]/g, '');
+        const cleaned = String(str).replace(/,/g, '').replace(/[^0-9.]/g, '');
         const parts = cleaned.split('.');
         const normalized = parts.length > 2 ? parts[0] + '.' + parts.slice(1).join('') : cleaned;
         return parseFloat(normalized);
+    }
+
+    function formatIndianAmountLabel(rupees) {
+        if (!rupees || rupees <= 0) return "";
+        const formattedExact = "₹" + Math.round(rupees).toLocaleString('en-IN');
+        if (rupees >= 10000000) {
+            const cr = parseFloat((rupees / 10000000).toFixed(2));
+            return `${formattedExact} (${cr} Crore)`;
+        }
+        if (rupees >= 100000) {
+            const lk = parseFloat((rupees / 100000).toFixed(2));
+            return `${formattedExact} (${lk} Lakh)`;
+        }
+        if (rupees >= 1000) {
+            const th = parseFloat((rupees / 1000).toFixed(2));
+            return `${formattedExact} (${th} Thousand)`;
+        }
+        return formattedExact;
     }
 
     function calcEmi(principal, annualRate, months) {
@@ -632,57 +712,70 @@
     }
 
     function getTargetRate(inputRate) {
-        // Target rate is 9.99%* (if user enters <= 9.99, drops slightly further)
         if (inputRate > 9.99) return 9.99;
         return Math.max(8.99, Number((inputRate - 0.5).toFixed(2)));
     }
 
-    function calculateFullMetrics(lakhs, oldRate, years) {
-        const principal = lakhs * 100000;
+    function calculateFullMetrics(principalRupees, oldRate, years) {
         const months = Math.max(12, years * 12);
         const targetRate = getTargetRate(oldRate);
-        const emiOld = Math.round(calcEmi(principal, oldRate, months));
-        const emiNew = Math.round(calcEmi(principal, targetRate, months));
-        const monthlySave = Math.max(150, emiOld - emiNew);
+        const emiOld = Math.round(calcEmi(principalRupees, oldRate, months));
+        const emiNew = Math.round(calcEmi(principalRupees, targetRate, months));
+        const monthlySave = Math.max(100, emiOld - emiNew);
         const yearlySave = monthlySave * 12;
         const totalSave = monthlySave * months;
-        return { principal, months, years, oldRate, targetRate, emiOld, emiNew, monthlySave, yearlySave, totalSave };
+        return { principal: principalRupees, months, years, oldRate, targetRate, emiOld, emiNew, monthlySave, yearlySave, totalSave };
     }
 
     function runLiveAI() {
-        const lakhs = parseCleanDecimal(document.getElementById('loanLakhs').value);
-        const rate = parseCleanDecimal(document.getElementById('currentRate').value);
-        const yearsVal = parseCleanDecimal(document.getElementById('loanYears').value);
+        const rawAmt = parseCleanNumber(document.getElementById('loanAmountRaw').value);
+        const amtLabelEl = document.getElementById('liveAmountWords');
+        if (rawAmt && rawAmt > 0) {
+            amtLabelEl.textContent = "✅ " + formatIndianAmountLabel(rawAmt);
+        } else {
+            amtLabelEl.textContent = "Type amount with zeros (e.g. 4200000 = ₹42 Lakh)";
+        }
+
+        const rawRateStr = document.getElementById('currentRate').value;
+        const rate = parseCleanNumber(rawRateStr);
+        const rateLabelEl = document.getElementById('liveRateConfirm');
+        if (rate && rate > 0) {
+            rateLabelEl.textContent = `✅ ${rate}% p.a. selected`;
+        } else {
+            rateLabelEl.textContent = "";
+        }
+
+        const yearsVal = parseCleanNumber(document.getElementById('loanYears').value);
         const years = yearsVal && yearsVal > 0 ? yearsVal : 5;
         const box = document.getElementById('liveAiBox');
 
-        if (!lakhs || lakhs <= 0 || !rate || rate <= 0) {
+        if (!rawAmt || rawAmt <= 0 || !rate || rate <= 0) {
             box.classList.add('hidden');
             return;
         }
 
         box.classList.remove('hidden');
-        const m = calculateFullMetrics(lakhs, rate, years);
-        document.getElementById('aiPriorityTag').textContent = lakhs >= 15 ? `₹15L+ VIP • ${m.targetRate}%*` : `UNLOCKED ${m.targetRate}%*`;
+        const m = calculateFullMetrics(rawAmt, rate, years);
+        document.getElementById('aiPriorityTag').textContent = rawAmt >= 1500000 ? `₹15L+ VIP • ${m.targetRate}%*` : `UNLOCKED ${m.targetRate}%*`;
         document.getElementById('aiSavingsHeadline').textContent =
-            `Save ₹${m.monthlySave.toLocaleString('en-IN')}/mo (~₹${m.totalSave.toLocaleString('en-IN')}* in ${years} yrs)`;
+            `You are overpaying ₹${m.monthlySave.toLocaleString('en-IN')}/mo! Save ~₹${m.totalSave.toLocaleString('en-IN')}*`;
         document.getElementById('aiSubNote').textContent =
-            `AI Calculation: ${rate}% → ${m.targetRate}%* p.a. drops EMI from ₹${m.emiOld.toLocaleString('en-IN')} to ₹${m.emiNew.toLocaleString('en-IN')}/mo.`;
+            `Why BT now: Shifting ${formatIndianAmountLabel(rawAmt)} from ${rate}% to ${m.targetRate}%* cuts EMI from ₹${m.emiOld.toLocaleString('en-IN')} to ₹${m.emiNew.toLocaleString('en-IN')}/mo immediately.`;
     }
 
-    function buildDetailedAiScript(doctorName, qual, lakhs, bank, reqType, metrics) {
+    function buildDetailedAiScript(doctorName, qual, amountLabel, bank, reqType, metrics) {
         const isNew = reqType.startsWith('New Doctor');
         const introLine = isNew
-            ? `For your <strong>New Doctor Loan</strong> requirement of <strong>₹${lakhs} Lakh</strong>, standard market offers (~${metrics.oldRate}% p.a.) would cost <strong>₹${metrics.emiOld.toLocaleString('en-IN')}/month</strong>.`
-            : `Right now, on your <strong>₹${lakhs} Lakh</strong> loan with <strong>${bank}</strong> at <strong>${metrics.oldRate}% p.a.</strong>, you are paying approximately <strong>₹${metrics.emiOld.toLocaleString('en-IN')}/month</strong>.`;
+            ? `For your <strong>New Doctor Loan</strong> of <strong>${amountLabel}</strong>, standard market offers (~${metrics.oldRate}% p.a.) would cost <strong>₹${metrics.emiOld.toLocaleString('en-IN')}/month</strong>.`
+            : `Right now, on your existing <strong>${amountLabel}</strong> loan with <strong>${bank}</strong> at <strong>${metrics.oldRate}% p.a.</strong>, you are paying <strong>₹${metrics.emiOld.toLocaleString('en-IN')}/month</strong> — which includes heavy excess interest.`;
 
         return `
             <p><strong>Dear ${doctorName} (${qual}),</strong></p>
-            <p>${introLine} Because of your medical degree, banks classify your profile in the lowest-risk <strong>Doctor Prime</strong> slab.</p>
+            <p>${introLine} Because of your medical degree, banks classify your profile in the lowest-risk <strong>Doctor Prime</strong> category.</p>
             <p class="bg-emerald-50 border-l-4 border-emerald-600 p-2.5 rounded-r-xl text-emerald-950 font-semibold">
-                💡 <strong>Exact Pocket Impact:</strong> By unlocking <strong>${metrics.targetRate}%* p.a.</strong>, your EMI drops to <strong>₹${metrics.emiNew.toLocaleString('en-IN')}/month</strong>. That saves <strong>₹${metrics.monthlySave.toLocaleString('en-IN')} every month</strong> — <strong>₹${metrics.yearlySave.toLocaleString('en-IN')}/year</strong> and a total of <strong>₹${metrics.totalSave.toLocaleString('en-IN')}*</strong> over ${metrics.years} years!
+                💡 <strong>Why You Should Act Now:</strong> Every month you continue at ${metrics.oldRate}%, you lose <strong>₹${metrics.monthlySave.toLocaleString('en-IN')}</strong> in avoidable interest. By unlocking <strong>${metrics.targetRate}%* p.a.</strong>, your EMI drops to <strong>₹${metrics.emiNew.toLocaleString('en-IN')}/month</strong> — saving <strong>₹${metrics.yearlySave.toLocaleString('en-IN')}/year</strong> and <strong>₹${metrics.totalSave.toLocaleString('en-IN')}*</strong> over ${metrics.years} years!
             </p>
-            <p>Our desk checks both <strong>Same-Bank Repricing</strong> and fast <strong>Balance Transfer / Fresh Disbursal</strong> with premier banks (<strong>HDFC, ICICI, Axis, Kotak</strong>), unlocking up to <strong>₹1.5 Crore*</strong> unsecured limit.</p>
+            <p>Plus, you get the choice of <strong>Same-Bank Repricing</strong> or fast <strong>Balance Transfer</strong> to premier banks (<strong>HDFC, ICICI, Axis, Kotak</strong>) with optional top-up up to <strong>₹1.5 Crore*</strong>.</p>
         `;
     }
 
@@ -723,13 +816,16 @@
 
     function getAiBotReply(question) {
         const q = question.toLowerCase();
-        if (q.includes("bt") || q.includes("new")) {
-            return "You can either do a Balance Transfer (BT) / Same-Bank rate cut on your existing loan, OR apply for a fresh unsecured doctor loan up to ₹1.5 Cr* starting up to 9.99%* p.a.";
+        if (q.includes("why") || q.includes("bt")) {
+            return "Why BT is essential for doctors: Banks charge regular borrowers 13%–16%, whereas Doctors qualify for special 9.99%* slabs. Doing BT stops daily interest leakage, lowers your monthly EMI without extending tenure, and unlocks up to ₹1.5 Cr* extra top-up if needed.";
         }
-        if (q.includes("11") || q.includes("drop") || q.includes("rate")) {
-            return "Whether your current rate is 11%, 11.2%, or 14%, Doctor Prime slabs start up to 9.99%* p.a., saving thousands every month in EMI without affecting your practice cashflow.";
+        if (q.includes("hassle") || q.includes("complicated") || q.includes("time")) {
+            return "Not at all! Doctors get priority fast-track processing (24-hour* assessment). Minimal KYC + degree certificate + loan statement is all that is needed—zero disruption to your OPD or hospital schedule.";
         }
-        return "Type your loan amount and any rate (like 11 or 11.2) on the Rate Check tab and tap 'Unlock My Offer Now' to pop the balloon and view your full savings chart!";
+        if (q.includes("cibil")) {
+            return "Checking your offer here has ZERO CIBIL impact. Advisor Aman handles everything confidentially during your preferred time slot.";
+        }
+        return "Type your loan amount with zeros (e.g. 4200000) and your interest rate on the Rate Check tab, then tap 'Unlock My Offer Now' to see your exact savings!";
     }
 
     function appendChat(sender, text) {
@@ -761,6 +857,8 @@
     function resetToForm() {
         document.getElementById('doctorLoanForm').reset();
         document.getElementById('loanYears').value = "5";
+        document.getElementById('liveAmountWords').textContent = "Type amount with zeros (e.g. 4200000 = ₹42 Lakh)";
+        document.getElementById('liveRateConfirm').textContent = "";
         document.getElementById('liveAiBox').classList.add('hidden');
         document.getElementById('formErrorMsg').classList.add('hidden');
         document.querySelectorAll('.deg-btn').forEach(b => {
@@ -773,15 +871,21 @@
 
     function shareAppLink() {
         const shareText = encodeURIComponent(
-            "Doctor Special Loan Offer: Balance Transfer (BT) Any Bank Or Take A New Loan At Low Rate\n\n" +
-            "Check discreetly (zero spam calls) if you qualify for starting up to 9.99%* p.a. & unsecured limits up to ₹1.5 Cr* (HDFC, ICICI, Axis, Kotak & Same Bank).\n\n" +
-            "Tap here: https://amanroy030892-netizen.github.io/doctor-loan-rate-check/\n" +
+            "Doctor Special Loan Offer: Balance Transfer (BT) Any Bank Or Take A New Loan At Low Rate
+
+" +
+            "Stop overpaying 13%–15% interest! Check discreetly (zero spam calls) if you qualify for starting up to 9.99%* p.a. & unsecured limits up to ₹1.5 Cr* (HDFC, ICICI, Axis, Kotak & Same Bank).
+
+" +
+            "Tap here: https://amanroy030892-netizen.github.io/doctor-loan-rate-check/
+" +
             "Advisor Aman: +91 7002835098"
         );
         window.open(`https://wa.me/?text=${shareText}`, '_blank');
     }
 
-    window.parseCleanDecimal = parseCleanDecimal;
+    window.parseCleanNumber = parseCleanNumber;
+    window.formatIndianAmountLabel = formatIndianAmountLabel;
     window.calculateFullMetrics = calculateFullMetrics;
     window.buildDetailedAiScript = buildDetailedAiScript;
     window.triggerBalloonPop = triggerBalloonPop;
@@ -823,41 +927,51 @@
         const doctorName = document.getElementById('doctorName').value.trim();
         const qualification = document.getElementById('qualification').value.trim();
         const cityPin = document.getElementById('cityPin').value.trim();
-        const lakhs = window.parseCleanDecimal(document.getElementById('loanLakhs').value);
+        const rawAmt = window.parseCleanNumber(document.getElementById('loanAmountRaw').value);
         const currentBank = document.getElementById('currentBank').value.trim();
-        const oldRate = window.parseCleanDecimal(document.getElementById('currentRate').value);
+        const oldRate = window.parseCleanNumber(document.getElementById('currentRate').value);
         const mobileNumber = document.getElementById('mobileNumber').value.replace(/[^0-9]/g, '');
         const preferredTime = document.getElementById('preferredTime').value;
         const preferredOption = document.getElementById('preferredOption').value;
-        const yearsVal = window.parseCleanDecimal(document.getElementById('loanYears').value);
+        const yearsVal = window.parseCleanNumber(document.getElementById('loanYears').value);
         const years = yearsVal && yearsVal > 0 ? yearsVal : 5;
 
         if (!doctorName) return showErr("Please enter Doctor Full Name.");
         if (!qualification) return showErr("Please select your Medical Qualification.");
         if (!cityPin) return showErr("Please enter your City or PIN Code.");
-        if (!lakhs || lakhs <= 0) return showErr("Please enter Loan Amount in Lakhs (e.g. 20 or 15.5).");
+        if (!rawAmt || rawAmt <= 0) return showErr("Please enter Loan Amount (e.g. 4200000 for ₹42 Lakh).");
         if (!currentBank) return showErr("Please enter Bank Name.");
-        if (!oldRate || oldRate <= 0 || oldRate > 40) return showErr("Please enter Interest Rate (e.g. 11 or 11.2).");
+        if (!oldRate || oldRate <= 0 || oldRate > 40) return showErr("Please enter Interest Rate (e.g. 13 or 13.75).");
         if (mobileNumber.length !== 10) return showErr("Please enter a valid 10-digit WhatsApp/Mobile number.");
 
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>🎈 Unlocking Offer...</span>';
 
-        const metrics = window.calculateFullMetrics(lakhs, oldRate, years);
-        const loanAmountStr = `₹${lakhs} Lakh`;
-        const totalSaveLacStr = `₹${(metrics.totalSave / 100000).toFixed(2)}L*`;
+        const metrics = window.calculateFullMetrics(rawAmt, oldRate, years);
+        const amountLabel = window.formatIndianAmountLabel(rawAmt);
+        const totalSaveLacStr = metrics.totalSave >= 100000
+            ? `₹${(metrics.totalSave / 100000).toFixed(2)}L*`
+            : `₹${metrics.totalSave.toLocaleString('en-IN')}*`;
 
         // Populate Final Unlocked Screen
         document.getElementById('unlockDoctorName').textContent = doctorName;
         document.getElementById('reportDocName').textContent = `${doctorName} (${qualification})`;
-        document.getElementById('showOldRate').textContent = `${oldRate}% p.a.`;
-        document.getElementById('showTargetRate').textContent = `${metrics.targetRate}%* p.a.`;
+        document.getElementById('showOldRate').textContent = `${oldRate}%`;
+        document.getElementById('showTargetRate').textContent = `${metrics.targetRate}%*`;
         document.getElementById('showUnlockedRateBadge').textContent = `${metrics.targetRate}%* p.a.`;
         document.getElementById('showFinalSavings').textContent = totalSaveLacStr;
-        document.getElementById('showBankInfo').textContent = `${reqType} • ${currentBank} (${loanAmountStr})`;
+
+        document.getElementById('crispBenefitHeadline').textContent =
+            `✨ Direct Benefit: Save ₹${metrics.monthlySave.toLocaleString('en-IN')} every month!`;
+        document.getElementById('crispBenefitSub').textContent =
+            `On your ${amountLabel} loan, reducing rate from ${oldRate}% to ${metrics.targetRate}%* saves ₹${metrics.yearlySave.toLocaleString('en-IN')}/year (${totalSaveLacStr} total).`;
+        document.getElementById('btReasonCashflow').textContent =
+            `Saving ₹${metrics.monthlySave.toLocaleString('en-IN')}/month (₹${metrics.yearlySave.toLocaleString('en-IN')}/year) on EMI is pure tax-free savings without working extra clinic hours.`;
+
+        document.getElementById('showBankInfo').textContent = `${reqType} • ${currentBank} (${amountLabel})`;
         document.getElementById('showTimeSlot').textContent = preferredTime;
 
-        document.getElementById('detailedAiScript').innerHTML = window.buildDetailedAiScript(doctorName, qualification, lakhs, currentBank, reqType, metrics);
+        document.getElementById('detailedAiScript').innerHTML = window.buildDetailedAiScript(doctorName, qualification, amountLabel, currentBank, reqType, metrics);
 
         // Update Chart
         document.getElementById('chartTenureBadge').textContent = `${years} Years`;
@@ -870,18 +984,17 @@
         document.getElementById('chartNetPocket').textContent = `₹${metrics.monthlySave.toLocaleString('en-IN')}/mo (₹${metrics.totalSave.toLocaleString('en-IN')}* Total)`;
 
         const waMsg = encodeURIComponent(
-            `Hi Aman, I am ${doctorName} (${qualification}). I just unlocked the ${metrics.targetRate}%* offer (${reqType}) for ${loanAmountStr} with ${currentBank} (${oldRate}%). Savings: ₹${metrics.monthlySave.toLocaleString('en-IN')}/mo. Please connect during ${preferredTime}.`
+            `Hi Aman, I am ${doctorName} (${qualification}). I just unlocked the ${metrics.targetRate}%* offer (${reqType}) for ${amountLabel} with ${currentBank} (${oldRate}%). Savings: ₹${metrics.monthlySave.toLocaleString('en-IN')}/mo. Please connect during ${preferredTime}.`
         );
         document.getElementById('whatsappDirectBtn').href = `https://wa.me/917002835098?text=${waMsg}`;
 
-        // Save to Firestore with 2.5s timeout so it NEVER gets stuck
         try {
             const savePromise = addDoc(collection(db, "doctor_leads"), {
                 requirementType: reqType,
                 doctorName,
                 qualification,
                 cityPin,
-                loanAmount: loanAmountStr,
+                loanAmount: amountLabel,
                 currentBank,
                 currentRate: `${oldRate}%`,
                 unlockedRate: `${metrics.targetRate}%`,
@@ -901,7 +1014,6 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>🔓 UNLOCK MY OFFER NOW</span>';
 
-            // Show Balloon Burst Modal, then auto-pop after 1.1s (or on tap) to reveal Unlocked Screen
             const burstModal = document.getElementById('balloonBurstModal');
             burstModal.classList.remove('hidden');
             setTimeout(() => {
