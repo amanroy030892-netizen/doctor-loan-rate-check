@@ -65,14 +65,7 @@
             100% { transform: scale(2.2); opacity: 0; }
         }
         .burst-out {
-            animation: balloonBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes modalFadeOut {
-            0% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(0.95); }
-        }
-        .fade-out-modal {
-            animation: modalFadeOut 0.35s ease forwards;
+            animation: balloonBurst 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes confettiDrop {
             0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
@@ -83,7 +76,7 @@
             width: 10px;
             height: 10px;
             border-radius: 2px;
-            animation: confettiDrop 1.1s ease-out forwards;
+            animation: confettiDrop 1s ease-out forwards;
         }
     </style>
 </head>
@@ -91,11 +84,11 @@
 
 <div class="native-shell">
     <!-- ===================================================================== -->
-    <!-- STEP 1: WELCOME OFFER POP-UP (BT ANY BANK OR NEW LOAN @ 9.99%* p.a.)  -->
+    <!-- STEP 1: WELCOME OFFER POP-UP (INSTANT DISMISS + AUTO CLOSE)           -->
     <!-- ===================================================================== -->
-    <div id="welcomeOfferModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div id="welcomeOfferModal" onclick="if(event.target===this) dismissWelcomeModal()" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
         <div id="welcomeOfferCard" class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border-2 border-emerald-500/30 relative screen-enter">
-            <button onclick="dismissWelcomeModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm">
+            <button type="button" onclick="dismissWelcomeModal()" aria-label="Close" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-extrabold text-base cursor-pointer">
                 ✕
             </button>
 
@@ -113,21 +106,21 @@
 
             <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3 text-[11px] text-slate-700 space-y-1.5 mb-4">
                 <p>✅ <strong>Any Bank BT or New Loan:</strong> HDFC, ICICI, Axis, Kotak, Bajaj & Same-Bank options.</p>
-                <p>✅ <strong>Smart AI Loss & Savings Detector:</strong> See how much extra interest you save every month.</p>
+                <p>✅ <strong>Smart AI Loss & Savings Detector:</strong> Enter full amount (e.g. 4200000) & any rate (13, 13.75) — AI calculates instantly.</p>
                 <p>✅ <strong>100% Confidential:</strong> Zero CIBIL impact • Advisor <strong>Aman</strong> (7002835098).</p>
             </div>
 
-            <button onclick="dismissWelcomeModal()" class="w-full py-3.5 cta-primary text-white font-extrabold rounded-2xl text-sm shadow-lg shadow-emerald-600/20">
+            <button type="button" onclick="dismissWelcomeModal()" class="w-full py-3.5 cta-primary text-white font-extrabold rounded-2xl text-sm shadow-lg shadow-emerald-600/20 cursor-pointer">
                 Check My Offer & Unlock →
             </button>
-            <p class="text-center text-[10px] text-slate-400 mt-2">Auto-closing in a moment or tap button above</p>
+            <p class="text-center text-[10px] text-slate-400 mt-2">Auto-closing in 4 seconds or tap button above</p>
         </div>
     </div>
 
     <!-- ===================================================================== -->
     <!-- STEP 3: BALLOON BURST OVERLAY (APPEARS AFTER SUBMITTING FORM)          -->
     <!-- ===================================================================== -->
-    <div id="balloonBurstModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+    <div id="balloonBurstModal" onclick="triggerBalloonPop()" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 cursor-pointer">
         <div class="max-w-sm w-full text-center relative space-y-4">
             <span class="inline-block gold-pill text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider shadow">
                 🎈 Unlocking Your Doctor Offer...
@@ -136,7 +129,7 @@
                 Tap Or Watch Balloon Pop To Reveal Your Unlocked Offer!
             </h2>
 
-            <div id="burstBalloonContainer" onclick="triggerBalloonPop()" class="w-48 h-56 mx-auto cursor-pointer float-anim relative flex items-center justify-center">
+            <div id="burstBalloonContainer" class="w-48 h-56 mx-auto cursor-pointer float-anim relative flex items-center justify-center">
                 <svg viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-2xl">
                     <defs>
                         <radialGradient id="goldBalloonGrad" cx="35%" cy="30%" r="70%">
@@ -358,7 +351,7 @@
                 <p id="formErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
             </div>
 
-            <!-- WHY DOCTORS MUST DO BT NOW (PERSUASIVE SALES CARD BEFORE UNLOCK) -->
+            <!-- WHY DOCTORS MUST DO BT NOW -->
             <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-4 shadow-md space-y-2.5 border border-slate-700">
                 <div class="flex items-center gap-2">
                     <span class="text-base">💡</span>
@@ -446,7 +439,7 @@
             </div>
         </section>
 
-        <!-- WHY YOU SHOULD NOT DELAY THIS BT (4 POWERFUL SALES REASONS) -->
+        <!-- WHY YOU SHOULD NOT DELAY THIS BT -->
         <section class="bg-white rounded-3xl p-5 border border-emerald-200 shadow-md space-y-3">
             <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base">🎯</span>
@@ -501,7 +494,7 @@
                         <p class="text-[10px] text-slate-500">For <span id="reportDocName" class="font-bold text-slate-700"></span></p>
                     </div>
                 </div>
-                <button onclick="scrollToChart()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-[11px] border border-blue-200 transition">
+                <button type="button" onclick="scrollToChart()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-[11px] border border-blue-200 transition">
                     📊 Savings Chart
                 </button>
             </div>
@@ -543,7 +536,7 @@
         </section>
 
         <div class="text-center pt-1">
-            <button onclick="resetToForm()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+            <button type="button" onclick="resetToForm()" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
                 Check Another Loan / Rate
             </button>
         </div>
@@ -602,15 +595,15 @@
 
     <!-- Native Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2 flex items-center justify-around z-40">
-        <button onclick="showView('formScreen')" id="navForm" class="flex flex-col items-center gap-0.5 text-emerald-700">
+        <button type="button" onclick="showView('formScreen')" id="navForm" class="flex flex-col items-center gap-0.5 text-emerald-700">
             <span class="text-lg">⚡</span>
             <span class="text-[10px] font-extrabold">Rate Check</span>
         </button>
-        <button onclick="showView('aiChatScreen')" id="navAi" class="flex flex-col items-center gap-0.5 text-slate-400">
+        <button type="button" onclick="showView('aiChatScreen')" id="navAi" class="flex flex-col items-center gap-0.5 text-slate-400">
             <span class="text-lg">🤖</span>
             <span class="text-[10px] font-bold">Why BT (AI)</span>
         </button>
-        <button onclick="shareAppLink()" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-700">
+        <button type="button" onclick="shareAppLink()" class="flex flex-col items-center gap-0.5 text-slate-400 hover:text-emerald-700">
             <span class="text-lg">📤</span>
             <span class="text-[10px] font-bold">Share Offer</span>
         </button>
@@ -622,22 +615,19 @@
 </div>
 
 <script>
-    const welcomeTimer = setTimeout(() => {
-        dismissWelcomeModal();
-    }, 5500);
-
     function dismissWelcomeModal() {
-        clearTimeout(welcomeTimer);
         const modal = document.getElementById('welcomeOfferModal');
-        const card = document.getElementById('welcomeOfferCard');
-        if (!modal || modal.classList.contains('hidden')) return;
-        card.classList.add('fade-out-modal');
-        setTimeout(() => {
+        if (modal) {
+            modal.style.display = 'none';
             modal.classList.add('hidden');
-        }, 300);
+        }
     }
 
+    // Auto-dismiss welcome offer pop-up after 4 seconds
+    setTimeout(dismissWelcomeModal, 4000);
+
     function showView(viewId) {
+        dismissWelcomeModal();
         ['formScreen', 'unlockedScreen', 'aiChatScreen'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
@@ -781,30 +771,35 @@
 
     function triggerBalloonPop() {
         const container = document.getElementById('burstBalloonContainer');
-        if (container.dataset.popped === 'true') return;
-        container.dataset.popped = 'true';
-        container.classList.remove('float-anim');
-        container.classList.add('burst-out');
-
         const modal = document.getElementById('balloonBurstModal');
-        const colors = ['#FBBF24', '#10B981', '#60A5FA', '#F43F5E', '#A78BFA'];
-        for (let i = 0; i < 24; i++) {
-            const c = document.createElement('div');
-            c.className = 'confetti-piece';
-            c.style.backgroundColor = colors[i % colors.length];
-            c.style.left = (20 + Math.random() * 60) + '%';
-            c.style.top = (35 + Math.random() * 20) + '%';
-            modal.appendChild(c);
-            setTimeout(() => c.remove(), 1100);
+        if (!modal || modal.classList.contains('hidden')) return;
+
+        if (container && container.dataset.popped !== 'true') {
+            container.dataset.popped = 'true';
+            container.classList.remove('float-anim');
+            container.classList.add('burst-out');
+
+            const colors = ['#FBBF24', '#10B981', '#60A5FA', '#F43F5E', '#A78BFA'];
+            for (let i = 0; i < 24; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti-piece';
+                c.style.backgroundColor = colors[i % colors.length];
+                c.style.left = (20 + Math.random() * 60) + '%';
+                c.style.top = (35 + Math.random() * 20) + '%';
+                modal.appendChild(c);
+                setTimeout(() => c.remove(), 1000);
+            }
         }
 
         setTimeout(() => {
             modal.classList.add('hidden');
-            container.classList.remove('burst-out');
-            container.classList.add('float-anim');
-            container.dataset.popped = 'false';
+            if (container) {
+                container.classList.remove('burst-out');
+                container.classList.add('float-anim');
+                container.dataset.popped = 'false';
+            }
             showView('unlockedScreen');
-        }, 650);
+        }, 550);
     }
 
     function scrollToChart() {
@@ -871,14 +866,9 @@
 
     function shareAppLink() {
         const shareText = encodeURIComponent(
-            "Doctor Special Loan Offer: Balance Transfer (BT) Any Bank Or Take A New Loan At Low Rate
-
-" +
-            "Stop overpaying 13%–15% interest! Check discreetly (zero spam calls) if you qualify for starting up to 9.99%* p.a. & unsecured limits up to ₹1.5 Cr* (HDFC, ICICI, Axis, Kotak & Same Bank).
-
-" +
-            "Tap here: https://amanroy030892-netizen.github.io/doctor-loan-rate-check/
-" +
+            "Doctor Special Loan Offer: Balance Transfer (BT) Any Bank Or Take A New Loan At Low Rate\n\n" +
+            "Stop overpaying 13%–15% interest! Check discreetly (zero spam calls) if you qualify for starting up to 9.99%* p.a. & unsecured limits up to ₹1.5 Cr* (HDFC, ICICI, Axis, Kotak & Same Bank).\n\n" +
+            "Tap here: https://amanroy030892-netizen.github.io/doctor-loan-rate-check/\n" +
             "Advisor Aman: +91 7002835098"
         );
         window.open(`https://wa.me/?text=${shareText}`, '_blank');
