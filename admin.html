@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Admin Panel - Doctor Special Leads (Aman Roy)</title>
+    <title>Admin Panel - Doctor Special Leads (Aman)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -24,7 +24,7 @@
                     🔐
                 </div>
                 <h1 class="text-xl font-extrabold text-slate-900">Admin Panel Login</h1>
-                <p class="text-xs text-slate-500 mt-1">Doctor Special Desk • Aman Roy</p>
+                <p class="text-xs text-slate-500 mt-1">Doctor Special Desk • Aman</p>
             </div>
             <form id="loginForm" class="space-y-4">
                 <div>
@@ -45,7 +45,7 @@
         <div class="sticky top-0 z-20 bg-slate-900 text-white px-4 py-4 shadow-md flex items-center justify-between">
             <div>
                 <h1 class="text-base font-extrabold tracking-tight">Doctor Leads Admin</h1>
-                <p class="text-[11px] text-slate-300">Aman Roy • 7002835098</p>
+                <p class="text-[11px] text-slate-300">Aman • 7002835098</p>
             </div>
             <div class="flex items-center gap-2">
                 <button id="refreshBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition">
@@ -162,7 +162,7 @@
             leadsList.innerHTML = leads.map(lead => {
                 const dateStr = lead.createdAt?.toDate ? lead.createdAt.toDate().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Just now';
                 const statusColor = lead.status === 'Contacted' ? 'bg-blue-100 text-blue-800' : (lead.status === 'Closed' ? 'bg-slate-200 text-slate-800' : 'bg-emerald-100 text-emerald-800');
-                const waText = encodeURIComponent(`Hello ${lead.doctorName}, this is Aman Roy from Doctor Special Loan Desk regarding your ${lead.loanAmount} loan with ${lead.currentBank} (${lead.currentRate}). You requested a callback during ${lead.preferredTime}.`);
+                const waText = encodeURIComponent(`Hello ${lead.doctorName}, this is Aman from Doctor Special Loan Desk regarding your ${lead.loanAmount} loan with ${lead.currentBank} (${lead.currentRate}). You requested a callback during ${lead.preferredTime}.`);
 
                 return `
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
@@ -183,17 +183,17 @@
                             <span class="font-extrabold text-slate-900">${lead.loanAmount || '-'}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Current Bank</span>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Bank</span>
                             <span class="font-extrabold text-slate-900">${lead.currentBank || '-'}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Current Rate</span>
-                            <span class="font-extrabold text-rose-600">${lead.currentRate || '-'}</span>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Rate → Unlocked</span>
+                            <span class="font-extrabold text-rose-600">${lead.currentRate || '-'} → ${lead.unlockedRate || '9.99%'}</span>
                         </div>
                     </div>
 
                     <div class="text-xs text-slate-600 space-y-1">
-                        <p><strong>Option:</strong> ${lead.preferredOption || 'Both'}</p>
+                        <p><strong>Type:</strong> ${lead.requirementType || lead.preferredOption || 'BT / New Loan'}</p>
                         <p><strong>Preferred Time:</strong> <span class="text-blue-700 font-bold">${lead.preferredTime || 'Anytime'}</span></p>
                         ${lead.aiSummary ? `<p class="text-[11px] text-emerald-800 bg-emerald-50 p-2 rounded-lg mt-1">🤖 ${lead.aiSummary}</p>` : ''}
                     </div>
